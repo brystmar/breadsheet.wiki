@@ -4,7 +4,7 @@ This app is structured as follows:
 * **Frontend (soon!):** React
 
 # Format
-All responses will have the form:
+All responses use JSON formatting and take the following form:
 ```json
 {
 	"data": "Mixed type holding the content of the response",
@@ -16,17 +16,126 @@ Note that all further response definitions will only include the value of the `d
 
 # Usage
 ## Get data for a single recipe
-`GET /recipe?id=:id`
+`GET /get_recipe?id=:id`
+Returns a single recipe object, including any embedded steps.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string (required)** |
+| id | **string** (required) |
 |    | Internal ID of the desired recipe. |
 
-**Response**
-- `200 - OK` on success.
+**Responses**
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID does not exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
 
-### Recipe Data Structure
+### Example Response
+```json
+{
+	"id": "123456.789",
+	"name": "First Example Recipe",
+	"difficulty": "Beginner",
+	"author": "Unnamed technical writer",
+	"source": "Grandmother's recipe cards",
+	"length": 0,
+	"date_added": "2019-10-17T21:02:00.000000+0000",
+	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"steps": []
+}
+```
+
+## Get data for all recipes
+`GET /get_recipes`
+Returns a list of all recipes (including their embedded steps) in the database.
+
+**Responses**
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+```json
+[
+	{
+		"id": "1560122081.000008",
+		"name": "Country Sourdough: Pain de Campagne",
+		"difficulty": "Advanced",
+		"author": "Ken Forkish",
+		"source": "Flour Water Salt Yeast",
+		"length": 163500,
+		"date_added": "2019-02-15T17:00:00.000000+0000",
+		"start_time": "2019-06-11T10:55:08.000000+0000",
+		"steps": [
+				{
+					"number": 1,
+					"text": "Revive stored levain",
+					"then_wait": 72000,
+					"note": "12 to 24 hours, if necessary.",
+				},
+				{
+					"number": 2,
+					"text": "Feed the levain",
+					"then_wait": 25200,
+					"note": "6 to 8 hours.",
+				}
+			]
+	},
+	{
+		"id": "987654.321",
+		"name": "Second Bread Example",
+		"difficulty": "Intermediate",
+		"author": "Unnamed technical writer",
+		"source": "Mom",
+		"length": 0,
+		"date_added": "2019-10-17T21:02:00.000000+0000",
+		"start_time": "2019-10-19T10:30:00.000000+0000",
+		"steps": []
+	}
+]
+```
+
+## Add a new recipe
+`POST /add_recipe`
+Adds a new recipe to the database.  The API returns the full data model for that recipe.
+Note:
+* Any values provided for `id`, `date_added`, `start_time`, or `length` will be ignored
+* It's recommended to create a step-free recipe first, then add steps later
+
+## Example Request
+```json
+{
+	"name": "Paratha",
+	"difficulty": "Beginner",
+	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html"
+}
+```
+
+## Example Response
+```json
+{
+	"name": "Paratha",
+	"difficulty": "Beginner",
+	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html",
+	"length": 0,
+	"date_added": "2019-10-17T22:36:00.000000+0000",
+	"start_time": "2019-10-17T22:36:00.000000+0000",
+	"steps": []
+}
+```
+
+**Responses**
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 201 | Created | The resource was successfully created. |
+| 202 | Async created | The resource was asynchronously created. |
+| 422 | Validation error | A validation error occurred. |
+| 50X | Internal Server Error | An error occurred with our API. |
+
+## Data Structures
+### Recipe
+_All attributes are required unless specified otherwise._
 | Attribute | Description |
 | --------- | ----------- |
 | id | **string** (hash key) |
@@ -45,7 +154,7 @@ Note that all further response definitions will only include the value of the `d
 |        | Where this recipe came from |
 | | |
 | length | **integer** |
-|        | Total number of seconds to complete the recipe from start to finish |
+|        | Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
 | | |
 | date_added | **string** |
 |            | UTC timestamp when this recipe was added to the database |
@@ -54,23 +163,9 @@ Note that all further response definitions will only include the value of the `d
 |            | UTC timestamp of the most recent start time for this recipe |
 | | |
 | steps | **list** |
-|       | List of Step objects (see below).  Can be an empty list. |
+|       | List of Step objects.  Note: this list can be empty. |
 
-### Step Data Structure
-| Attribute | Description |
-| --------- | ----------- |
-| number | **integer** |
-|        | Step number (sequential) |
-| | |
-| text | **string** |
-|      | Brief summary of the step |
-| | |
-| then_wait | **integer** |
-|           | Once this step is complete, wait this long (in seconds) before starting the next step |
-| | |
-| note | **string** |
-|      | Additional notes/directions for this step |
-
+#### Recipe Example
 ```json
 {
 	"id": "123456.789",
@@ -85,52 +180,30 @@ Note that all further response definitions will only include the value of the `d
 }
 ```
 
-- `404 - Not Found` when the provided id doesn't have a corresponding value in the database.
+### Step
+_All attributes are required unless specified otherwise._
+| Attribute | Description |
+| --------- | ----------- |
+| number | **integer** |
+|        | Step number (sequential) |
+| | |
+| text | **string** |
+|      | Brief summary of the step |
+| | |
+| then_wait | **integer** |
+|           | Once this step is complete, wait this long (in seconds) before starting the next step |
+| | |
+| note | **string** (optional)|
+|      | Additional notes/directions for this step |
 
-### Get data for all recipes
-`GET /recipes`
-
-**Response**
-- `200 - OK` on success.
-
+#### Step Example
 ```json
-[
-	{
-		"id": "1560122081.000008",
-		"name": "Country Sourdough: Pain de Campagne",
-		"difficulty": "Advanced",
-		"author": "Ken Forkish",
-		"source": "Flour Water Salt Yeast",
-		"length": 163500,
-		"date_added": "2019-02-15T17:00:00.000000+0000",
-		"start_time": "2019-06-11T10:55:08.000000+0000",
-		"steps": [
-				{
-					"number": 1,
-					"text": "Revive stored levain",
-					"then_wait": 72000,
-					"note": "12-24 hours.  Repeat as necessary, or skip entirely if your starter is already active.",
-				},
-				{
-					"number": 2,
-					"text": "Feed the levain",
-					"then_wait": 25200,
-					"note": "6-8 hours.  Levain must already be mature and active before this step.",
-				}
-			]
-	},
-	{
-		"id": "987654.321",
-		"name": "Second Bread Example",
-		"difficulty": "Intermediate",
-		"author": "Unnamed technical writer",
-		"source": "Mom",
-		"length": 0,
-		"date_added": "2019-10-17T21:02:00.000000+0000",
-		"start_time": "2019-10-19T10:30:00.000000+0000",
-		"steps": []
-	}
-]
+{
+	"number": 1,
+	"text": "Combine ingredients in a large bowl",
+	"then_wait": 0,
+	"note": "Do not over-mix!"
+}
 ```
 
 ## HTTP Status codes
