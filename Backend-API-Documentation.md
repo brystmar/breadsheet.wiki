@@ -251,21 +251,13 @@ All attributes are required unless otherwise specified.
 | Attribute | Description |
 | --------- | ----------- |
 | id | **string** (hash key) <br /> Internal ID |
-| | |
 | name | **string** <br /> Recipe name |
-| | |
 | difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
-| | |
 | author | **string** (optional) <br /> Name of the recipe author |
-| | |
 | source | **string** (optional) <br /> Where this recipe came from |
-| | |
 | length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
-| | |
 | date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
-| | |
 | start_time | **string** (system field) <br /> UTC timestamp of the most recent start time for this recipe |
-| | |
 | steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
 
 ### Recipe Example
@@ -289,11 +281,8 @@ All attributes are required unless otherwise specified.
 | Attribute | Description |
 | --------- | ----------- |
 | number | **integer** <br /> Step number (sequential) |
-| | |
 | text | **string** <br /> Brief summary of the step |
-| | |
 | then_wait | **integer** <br /> Once this step is complete, wait this long (in seconds) before starting the next step |
-| | |
 | note | **string** (optional) <br /> Additional notes/directions for this step |
 
 ### Step Example
