@@ -17,6 +17,7 @@ Note that all further response definitions will only include the value of the `d
 # Usage
 ## Get data for a single recipe
 `GET /get_recipe?id=:id`
+
 Returns a single recipe object, including any embedded steps.
 
 | param | Description |
@@ -49,6 +50,7 @@ Returns a single recipe object, including any embedded steps.
 
 ## Get data for all recipes
 `GET /get_recipes`
+
 Returns a list of all recipes (including their embedded steps) in the database.
 
 **Responses**
@@ -138,7 +140,7 @@ Note:
 
 ## Data Structures
 ### Recipe
-_All attributes are required unless specified otherwise._
+All attributes are required unless otherwise specified.
 
 | Attribute | Description |
 | --------- | ----------- |
@@ -176,7 +178,7 @@ _All attributes are required unless specified otherwise._
 ```
 
 ### Step
-_All attributes are required unless specified otherwise._
+All attributes are required unless otherwise specified.
 
 | Attribute | Description |
 | --------- | ----------- |
