@@ -25,6 +25,7 @@ Returns a single recipe object, including any embedded steps.
 |    | Internal ID of the desired recipe. |
 
 **Responses**
+
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
@@ -51,6 +52,7 @@ Returns a single recipe object, including any embedded steps.
 Returns a list of all recipes (including their embedded steps) in the database.
 
 **Responses**
+
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
@@ -126,6 +128,7 @@ Note:
 ```
 
 **Responses**
+
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 201 | Created | The resource was successfully created. |
@@ -136,6 +139,7 @@ Note:
 ## Data Structures
 ### Recipe
 _All attributes are required unless specified otherwise._
+
 | Attribute | Description |
 | --------- | ----------- |
 | id | **string** (hash key) |
@@ -182,6 +186,7 @@ _All attributes are required unless specified otherwise._
 
 ### Step
 _All attributes are required unless specified otherwise._
+
 | Attribute | Description |
 | --------- | ----------- |
 | number | **integer** |
@@ -207,6 +212,7 @@ _All attributes are required unless specified otherwise._
 ```
 
 ## HTTP Status codes
+
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
