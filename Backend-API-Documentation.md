@@ -1,24 +1,21 @@
-Welcome to the breadsheet wiki!
-
 This app is structured as follows:
 * **Backend:** RESTful APIs built on Flask.  Data stored in DynamoDB.
 * **Frontend (currently):** WTForms using Jinja2 templates and Bootstrap.
 * **Frontend (soon!):** React
 
-# Backend API Documentation
-## Formatting
+# Format
 All responses will have the form:
 ```json
 {
-	"data": "Mixed type holding the content of the response.",
-	"message": "Description of what happened."
+	"data": "Mixed type holding the content of the response",
+	"message": "Description of what happened"
 }
 ```
 
 Note that all further response definitions will only include the value of the `data` field.
 
-## Usage
-### Get data for a single recipe
+# Usage
+## Get data for a single recipe
 `GET /recipe?id=:id`
 
 | param | Description |
@@ -29,7 +26,7 @@ Note that all further response definitions will only include the value of the `d
 **Response**
 - `200 - OK` on success.
 
-#### Data Structure
+### Recipe Data Structure
 | Attribute | Description |
 | --------- | ----------- |
 | id | **string** (hash key) |
@@ -57,7 +54,22 @@ Note that all further response definitions will only include the value of the `d
 |            | UTC timestamp of the most recent start time for this recipe |
 | | |
 | steps | **list** |
-|       | List of JSON objects.  Can be an empty list. |
+|       | List of Step objects (see below).  Can be an empty list. |
+
+### Step Data Structure
+| Attribute | Description |
+| --------- | ----------- |
+| number | **integer** |
+|        | Step number (sequential) |
+| | |
+| text | **string** |
+|      | Brief summary of the step |
+| | |
+| then_wait | **integer** |
+|           | Once this step is complete, wait this long (in seconds) before starting the next step |
+| | |
+| note | **string** |
+|      | Additional notes/directions for this step |
 
 ```json
 {
