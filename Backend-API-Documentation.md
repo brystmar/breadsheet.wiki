@@ -22,10 +22,9 @@ Returns a single recipe object, including any embedded steps.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) |
-|    | Internal ID of the desired recipe. |
+| id | **string** (required) <br /> Internal ID of the desired recipe. |
 
-**Responses**
+### Responses
 
 | Code | Title | Description |
 | ---- | ----- | ----------- |
@@ -53,12 +52,14 @@ Returns a single recipe object, including any embedded steps.
 
 Returns a list of all recipes (including their embedded steps) in the database.
 
-**Responses**
+### Responses
 
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
 | 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Response
 
 ```json
 [
@@ -102,9 +103,11 @@ Returns a list of all recipes (including their embedded steps) in the database.
 
 ## Add a new recipe
 `POST /add_recipe`
+
 Adds a new recipe to the database.  The API returns the full data model for that recipe.
+
 Note:
-* Any values provided for `id`, `date_added`, `start_time`, or `length` will be ignored
+* Any values provided for `id`, `date_added`, `start_time`, or `length` are ignored
 * It's recommended to create a step-free recipe first, then add steps later
 
 ### Responses
@@ -114,7 +117,7 @@ Note:
 | 201 | Created | The resource was successfully created. |
 | 202 | Async created | The resource was asynchronously created. |
 | 422 | Validation error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with our API. |
+| 50X | Internal Server Error | An error occurred with the API. |
 
 ### Example Request
 ```json
@@ -128,6 +131,7 @@ Note:
 ### Example Response
 ```json
 {
+	"id": "1232101001.98765",
 	"name": "Paratha",
 	"difficulty": "Beginner",
 	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html",
@@ -138,8 +142,91 @@ Note:
 }
 ```
 
-## Data Structures
-### Recipe
+## Update an existing recipe
+`PUT /update_recipe?id=:id`
+
+Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
+
+| param | Description |
+| ----- | ----------- |
+| id | **string** (required) <br /> Internal ID of the desired recipe. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID doesn't exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+```json
+{
+	"id": "1232101001.98765",
+	"name": "Flaky South Asian Flatbread (Paratha)",
+	"difficulty": "Intermediate"
+}
+```
+
+## Add a new step
+`POST /add_step?recipe_id=:recipe_id`
+
+Adds a step to the recipe identified by the provided ID.  Step number is required!  The response for this endpoint only returns a status.
+
+| param | Description |
+| ----- | ----------- |
+| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 201 | Created | The resource was successfully created. |
+| 202 | Async created | The resource was asynchronously created. |
+| 404 | Not found | The resource doesn't exist. |
+| 422 | Validation error | A validation error occurred. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+```json
+{
+	"recipe_id": "1232101001.98765",
+	"number": 1,
+	"text": "Whisk flour and salt until combined",
+	"then_wait": 300
+}
+```
+
+## Update an existing step
+`PUT /update_step?recipe_id=:recipe_id&number=:number`
+
+Modifies the step number indicated.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
+
+| param | Description |
+| ----- | ----------- |
+| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+| number | **integer** (required) <br /> Number of the step to modify. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID or step number doesn't exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+```json
+{
+	"recipe_id": "1232101001.98765",
+	"number": 1,
+	"text": "Whisk flour and salt until combined",
+	"then_wait": 300
+}
+```
+
+# Data Structures
+## Recipe
 All attributes are required unless otherwise specified.
 
 | Attribute | Description |
@@ -162,7 +249,7 @@ All attributes are required unless otherwise specified.
 | | |
 | steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
 
-#### Recipe Example
+### Recipe Example
 ```json
 {
 	"id": "123456.789",
@@ -177,7 +264,7 @@ All attributes are required unless otherwise specified.
 }
 ```
 
-### Step
+## Step
 All attributes are required unless otherwise specified.
 
 | Attribute | Description |
@@ -190,7 +277,7 @@ All attributes are required unless otherwise specified.
 | | |
 | note | **string** (optional) <br /> Additional notes/directions for this step |
 
-#### Step Example
+### Step Example
 ```json
 {
 	"number": 1,
@@ -200,7 +287,7 @@ All attributes are required unless otherwise specified.
 }
 ```
 
-## HTTP Status codes
+## HTTP Status Codes
 
 | Code | Title | Description |
 | ---- | ----- | ----------- |
@@ -211,4 +298,22 @@ All attributes are required unless otherwise specified.
 | 401 | Unauthorized | Your API key is invalid. |
 | 404 | Not found | The resource does not exist. |
 | 422 | Validation error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with our API. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+## Error Types
+
+| Type | Description |
+| ---- | ----------- |
+| params_invalid | Your parameters were not valid.|
+| unknown_record | Record was not found.|
+| unknown_route | URL was not valid.|
+
+### Example Error Response
+```json
+{
+	"error": {
+		"type": "params_invalid",
+		"message": "Name is required"
+	}
+}
+```
