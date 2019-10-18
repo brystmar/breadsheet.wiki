@@ -10,7 +10,7 @@ This app is structured as follows:
 All responses will have the form:
 ```json
 {
-	"data": "Mixed type holding the content of the response."
+	"data": "Mixed type holding the content of the response.",
 	"message": "Description of what happened."
 }
 ```
@@ -18,6 +18,63 @@ All responses will have the form:
 Note that all further response definitions will only include the value of the `data` field.
 
 ## Usage
+### Get data for a single recipe
+`GET /recipe?id=:id`
+
+| param | Description |
+| ----- | ----------- |
+| id | **string (required)** |
+|    | Internal ID of the desired recipe. |
+
+**Response**
+- `200 - OK` on success.
+
+#### Data Structure
+| Attribute | Description |
+| --------- | ----------- |
+| id | **string** (hash key) |
+|    | Internal ID |
+| | |
+| name | **string** |
+|      | Recipe name |
+| | |
+| difficulty | **string** |
+|            | Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
+| | |
+| author | **string** (optional) |
+|        | Name of the recipe author |
+| | |
+| source | **string** (optional) |
+|        | Where this recipe came from |
+| | |
+| length | **integer** |
+|        | Total number of seconds to complete the recipe from start to finish |
+| | |
+| date_added | **string** |
+|            | UTC timestamp when this recipe was added to the database |
+| | |
+| start_time | **string** |
+|            | UTC timestamp of the most recent start time for this recipe |
+| | |
+| steps | **list** |
+|       | List of JSON objects.  Can be an empty list. |
+
+```json
+{
+	"id": "123456.789",
+	"name": "First Example Recipe",
+	"difficulty": "Beginner",
+	"author": "Unnamed technical writer",
+	"source": "Grandmother's recipe cards",
+	"length": 0,
+	"date_added": "2019-10-17T21:02:00.000000+0000",
+	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"steps": []
+}
+```
+
+- `404 - Not Found` when the provided id doesn't have a corresponding value in the database.
+
 ### Get data for all recipes
 `GET /recipes`
 
@@ -29,36 +86,34 @@ Note that all further response definitions will only include the value of the `d
 	{
 		"id": "1560122081.000008",
 		"name": "Country Sourdough: Pain de Campagne",
-		"author": "Unnamed technical writer",
-		"source": "FWSY",
-		"length": 163500,
 		"difficulty": "Advanced",
+		"author": "Ken Forkish",
+		"source": "Flour Water Salt Yeast",
+		"length": 163500,
 		"date_added": "2019-02-15T17:00:00.000000+0000",
 		"start_time": "2019-06-11T10:55:08.000000+0000",
 		"steps": [
 				{
 					"number": 1,
 					"text": "Revive stored levain",
-					"when": "2019-06-11T10:55:08.000000+0000",
 					"then_wait": 72000,
 					"note": "12-24 hours.  Repeat as necessary, or skip entirely if your starter is already active.",
 				},
 				{
 					"number": 2,
 					"text": "Feed the levain",
-					"when": "2019-06-12T06:55:08.000000+0000",
 					"then_wait": 25200,
 					"note": "6-8 hours.  Levain must already be mature and active before this step.",
 				}
 			]
 	},
 	{
-		"id": "123456.789",
+		"id": "987654.321",
 		"name": "Second Bread Example",
-		"author": "Unnamed technical writer",
-		"source": "Grandmother's recipe cards",
-		"length": 0,
 		"difficulty": "Intermediate",
+		"author": "Unnamed technical writer",
+		"source": "Mom",
+		"length": 0,
 		"date_added": "2019-10-17T21:02:00.000000+0000",
 		"start_time": "2019-10-19T10:30:00.000000+0000",
 		"steps": []
