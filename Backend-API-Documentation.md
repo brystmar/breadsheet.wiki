@@ -105,7 +105,16 @@ Note:
 * Any values provided for `id`, `date_added`, `start_time`, or `length` will be ignored
 * It's recommended to create a step-free recipe first, then add steps later
 
-## Example Request
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 201 | Created | The resource was successfully created. |
+| 202 | Async created | The resource was asynchronously created. |
+| 422 | Validation error | A validation error occurred. |
+| 50X | Internal Server Error | An error occurred with our API. |
+
+### Example Request
 ```json
 {
 	"name": "Paratha",
@@ -114,7 +123,7 @@ Note:
 }
 ```
 
-## Example Response
+### Example Response
 ```json
 {
 	"name": "Paratha",
@@ -127,47 +136,29 @@ Note:
 }
 ```
 
-**Responses**
-
-| Code | Title | Description |
-| ---- | ----- | ----------- |
-| 201 | Created | The resource was successfully created. |
-| 202 | Async created | The resource was asynchronously created. |
-| 422 | Validation error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with our API. |
-
 ## Data Structures
 ### Recipe
 _All attributes are required unless specified otherwise._
 
 | Attribute | Description |
 | --------- | ----------- |
-| id | **string** (hash key) <br /> ID |
-|    | Internal ID |
+| id | **string** (hash key) <br /> Internal ID |
 | | |
-| name | **string** <br /> Name!|
-|      | Recipe name |
+| name | **string** <br /> Recipe name |
 | | |
-| difficulty | **string** |
-|            | Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
+| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
 | | |
-| author | **string** (optional) |
-|        | Name of the recipe author |
+| author | **string** (optional) <br /> Name of the recipe author |
 | | |
-| source | **string** (optional) |
-|        | Where this recipe came from |
+| source | **string** (optional) <br /> Where this recipe came from |
 | | |
-| length | **integer** |
-|        | Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
+| length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
 | | |
-| date_added | **string** |
-|            | UTC timestamp when this recipe was added to the database |
+| date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
 | | |
-| start_time | **string** |
-|            | UTC timestamp of the most recent start time for this recipe |
+| start_time | **string** (system field) <br /> UTC timestamp of the most recent start time for this recipe |
 | | |
-| steps | **list** |
-|       | List of Step objects.  Note: this list can be empty. |
+| steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
 
 #### Recipe Example
 ```json
@@ -189,17 +180,13 @@ _All attributes are required unless specified otherwise._
 
 | Attribute | Description |
 | --------- | ----------- |
-| number | **integer** |
-|        | Step number (sequential) |
+| number | **integer** <br /> Step number (sequential) |
 | | |
-| text | **string** |
-|      | Brief summary of the step |
+| text | **string** <br /> Brief summary of the step |
 | | |
-| then_wait | **integer** |
-|           | Once this step is complete, wait this long (in seconds) before starting the next step |
+| then_wait | **integer** <br /> Once this step is complete, wait this long (in seconds) before starting the next step |
 | | |
-| note | **string** (optional)|
-|      | Additional notes/directions for this step |
+| note | **string** (optional) <br /> Additional notes/directions for this step |
 
 #### Step Example
 ```json
