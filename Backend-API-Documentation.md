@@ -142,10 +142,10 @@ _All attributes are required unless specified otherwise._
 
 | Attribute | Description |
 | --------- | ----------- |
-| id | **string** (hash key) |
+| id | **string** (hash key) <br /> ID |
 |    | Internal ID |
 | | |
-| name | **string** |
+| name | **string** <br /> Name!|
 |      | Recipe name |
 | | |
 | difficulty | **string** |
