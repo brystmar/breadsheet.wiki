@@ -35,7 +35,7 @@ Note that all further response definitions will only include the value of the `d
 
 # Usage
 ## Get data for a single recipe
-`GET /get_recipe?id=:id`
+`GET /recipe/id`
 
 Returns a single recipe object, including any embedded steps.
 
@@ -50,6 +50,9 @@ Returns a single recipe object, including any embedded steps.
 | 200 | OK | The request was successful. |
 | 404 | Not found | The provided recipe ID does not exist. |
 | 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+`GET /recipe/123456.789`
 
 ### Example Response
 ```json
@@ -67,7 +70,7 @@ Returns a single recipe object, including any embedded steps.
 ```
 
 ## Get data for all recipes
-`GET /get_recipes`
+`GET /recipes`
 
 Returns a list of all recipes (including their embedded steps) in the database.
 
@@ -79,7 +82,6 @@ Returns a list of all recipes (including their embedded steps) in the database.
 | 50X | Internal Server Error | An error occurred with the API. |
 
 ### Example Response
-
 ```json
 [
 	{
@@ -121,9 +123,9 @@ Returns a list of all recipes (including their embedded steps) in the database.
 ```
 
 ## Add a new recipe
-`POST /add_recipe`
+`POST /recipes`
 
-Adds a new recipe to the database.  The API returns the full data model for that recipe.
+Adds a new recipe to the database.  The response for this `POST` request does not return any data.
 
 Note:
 * Any values provided for `id`, `date_added`, `start_time`, or `length` are ignored
@@ -147,24 +149,10 @@ Note:
 }
 ```
 
-### Example Response
-```json
-{
-	"id": "1232101001.98765",
-	"name": "Paratha",
-	"difficulty": "Beginner",
-	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html",
-	"length": 0,
-	"date_added": "2019-10-17T22:36:00.000000+0000",
-	"start_time": "2019-10-17T22:36:00.000000+0000",
-	"steps": []
-}
-```
-
 ## Update an existing recipe
-`PUT /update_recipe?id=:id`
+`PUT /recipe/id`
 
-Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
+Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this `PUT` request does not return any data.
 
 | param | Description |
 | ----- | ----------- |
@@ -187,14 +175,32 @@ Modifies data of the recipe identified by the provided ID.  Updates are made to 
 }
 ```
 
-## Add a new step
-`POST /add_step?recipe_id=:recipe_id`
+## Delete a recipe
+`DELETE /recipe/id`
 
-Adds a step to the recipe identified by the provided ID.  Step number is required!  The response for this endpoint only returns a status.
+Deletes the specified recipe.  The response for this endpoint only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+| id | **string** (required) <br /> Internal ID of the recipe to delete. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID doesn't exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+## Add/update a step
+`PUT /recipe/id/step_number`
+
+Adds or updates a step to the recipe identified by the provided ID.  Step number is required!  The response for this `PUT` request does not return any data.
+
+| param | Description |
+| ----- | ----------- |
+| id | **string** (required) <br /> Internal ID of the desired recipe. |
+| step_number | **integer** (required) <br /> Numerical step number to add/update. |
 
 ### Responses
 
@@ -202,29 +208,27 @@ Adds a step to the recipe identified by the provided ID.  Step number is require
 | ---- | ----- | ----------- |
 | 201 | Created | The resource was successfully created. |
 | 202 | Async created | The resource was asynchronously created. |
-| 404 | Not found | The resource doesn't exist. |
-| 422 | Validation error | A validation error occurred. |
 | 50X | Internal Server Error | An error occurred with the API. |
 
 ### Example Request
 ```json
 {
 	"recipe_id": "1232101001.98765",
-	"number": 1,
-	"text": "Whisk flour and salt until combined",
-	"then_wait": 300
+	"number": 4,
+	"text": "Fold the dough",
+	"then_wait": 900
 }
 ```
 
-## Update an existing step
-`PUT /update_step?recipe_id=:recipe_id&number=:number`
+## Delete a step
+`DELETE /recipe/id/step_number`
 
 Modifies the step number indicated.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
-| number | **integer** (required) <br /> Number of the step to modify. |
+| id | **string** (required) <br /> Internal ID of the desired recipe. |
+| steo_number | **integer** (required) <br /> Number of the step to delete. |
 
 ### Responses
 
@@ -233,16 +237,6 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | 200 | OK | The request was successful. |
 | 404 | Not found | The provided recipe ID or step number doesn't exist. |
 | 50X | Internal Server Error | An error occurred with the API. |
-
-### Example Request
-```json
-{
-	"recipe_id": "1232101001.98765",
-	"number": 1,
-	"text": "Whisk flour and salt until combined",
-	"then_wait": 300
-}
-```
 
 # Data Structures
 ## Recipe
@@ -295,19 +289,6 @@ All attributes are required unless otherwise specified.
 }
 ```
 
-## HTTP Status Codes
-
-| Code | Title | Description |
-| ---- | ----- | ----------- |
-| 200 | OK | The request was successful. |
-| 201 | Created | The resource was successfully created. |
-| 202 | Async created | The resource was asynchronously created. |
-| 400 | Bad request | Bad request. |
-| 401 | Unauthorized | Your API key is invalid. |
-| 404 | Not found | The resource does not exist. |
-| 422 | Validation error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with the API. |
-
 ## Error Types
 
 | Type | Description |
@@ -325,3 +306,18 @@ All attributes are required unless otherwise specified.
 	}
 }
 ```
+
+***
+
+## HTTP Status Codes
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 201 | Created | The resource was successfully created. |
+| 202 | Async created | The resource was asynchronously created. |
+| 400 | Bad request | Bad request. |
+| 401 | Unauthorized | Your API key is invalid. |
+| 404 | Not found | The resource does not exist. |
+| 422 | Validation error | A validation error occurred. |
+| 50X | Internal Server Error | An error occurred with the API. |
