@@ -1,8 +1,8 @@
 # Table of Contents
 
-### [Format](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#format)
+### [Format ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#format)
 
-### [Usage](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
+### [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
 * [Get data for a single recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-recipe)
 * [Get data for all recipes](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-all-recipes)
 * [Add a new recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-recipe)
