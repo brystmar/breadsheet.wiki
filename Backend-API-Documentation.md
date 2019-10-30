@@ -91,7 +91,7 @@ Returns a list of all recipes (including their embedded steps) in the database.
 		"difficulty": "Advanced",
 		"author": "Ken Forkish",
 		"source": "Flour Water Salt Yeast",
-		"length": 163500,
+		"length": 97200,
 		"date_added": "2019-02-15T17:00:00.000000+0000",
 		"start_time": "2019-06-11T10:55:08.000000+0000",
 		"steps": [
