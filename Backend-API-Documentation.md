@@ -18,11 +18,6 @@
 
 ***
 
-This app is structured as follows:
-* **Backend:** RESTful APIs built on Flask.  Data stored in DynamoDB.
-* **Frontend (currently):** WTForms using Jinja2 templates and Bootstrap.
-* **Frontend (soon!):** React
-
 # Format
 All responses use JSON formatting and take the following form:
 ```json
