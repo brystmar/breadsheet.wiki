@@ -10,11 +10,11 @@
 * [Add a new step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-step)
 * [Update an existing step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-step)
 
-### [Data Structures](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#data-structures)
+### [Data Structures ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#data-structures)
 * [Recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
 * [Step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
 
-### [Error Types](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
+### [Error Types ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
 
 ***
 
