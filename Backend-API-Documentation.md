@@ -294,7 +294,7 @@ All attributes are required unless otherwise specified.
 
 | Type | Description |
 | ---- | ----------- |
-| params_invalid | Your parameters were not valid.|
+| params_invalid | Provided parameter(s) were not valid.|
 | unknown_record | Record was not found.|
 | unknown_route | URL was not valid.|
 
@@ -316,9 +316,9 @@ All attributes are required unless otherwise specified.
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
 | 201 | Created | The resource was successfully created. |
-| 202 | Async created | The resource was asynchronously created. |
-| 400 | Bad request | Bad request. |
+| 202 | Async Created | The resource was asynchronously created. |
+| 400 | Bad Request | Bad request. |
 | 401 | Unauthorized | Your API key is invalid. |
-| 404 | Not found | The resource does not exist. |
-| 422 | Validation error | A validation error occurred. |
+| 404 | Not Found | The resource does not exist. |
+| 422 | Validation Error | A validation error occurred. |
 | 50X | Internal Server Error | An error occurred with the API. |
