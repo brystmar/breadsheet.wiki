@@ -3,9 +3,9 @@
 ### [Format ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#format)
 
 ### [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
-* [Get data for a single recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-recipe)
 * [Get data for all recipes](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-all-recipes)
 * [Add a new recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-recipe)
+* [Get data for a single recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-recipe)
 * [Update an existing recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-recipe)
 * [Add a new step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-step)
 * [Update an existing step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-step)
@@ -30,41 +30,6 @@ All responses use JSON formatting and take the following form:
 Note that all further response definitions will only include the value of the `data` field.
 
 # Usage
-## Get data for a single recipe
-`GET /recipe/id`
-
-Returns a single recipe object, including any embedded steps.
-
-| param | Description |
-| ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the desired recipe. |
-
-### Responses
-
-| Code | Title | Description |
-| ---- | ----- | ----------- |
-| 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID does not exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
-
-### Example Request
-`GET /recipe/123456.789`
-
-### Example Response
-```json
-{
-	"id": "123456.789",
-	"name": "First Example Recipe",
-	"difficulty": "Beginner",
-	"author": "Unnamed technical writer",
-	"source": "Grandmother's recipe cards",
-	"length": 0,
-	"date_added": "2019-10-17T21:02:00.000000+0000",
-	"start_time": "2019-10-19T10:30:00.000000+0000",
-	"steps": []
-}
-```
-
 ## Get data for all recipes
 `GET /recipes`
 
@@ -145,8 +110,43 @@ Note:
 }
 ```
 
+## Get data for a single recipe
+`GET /recipe/<id>`
+
+Returns a single recipe object, including any embedded steps.
+
+| param | Description |
+| ----- | ----------- |
+| id | **string** (required) <br /> Internal ID of the desired recipe. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID does not exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+`GET /recipe/123456.789`
+
+### Example Response
+```json
+{
+	"id": "123456.789",
+	"name": "First Example Recipe",
+	"difficulty": "Beginner",
+	"author": "Unnamed technical writer",
+	"source": "Grandmother's recipe cards",
+	"length": 0,
+	"date_added": "2019-10-17T21:02:00.000000+0000",
+	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"steps": []
+}
+```
+
 ## Update an existing recipe
-`PUT /recipe/id`
+`PUT /recipe/<id>`
 
 Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this `PUT` request does not return any data.
 
@@ -172,7 +172,7 @@ Modifies data of the recipe identified by the provided ID.  Updates are made to 
 ```
 
 ## Delete a recipe
-`DELETE /recipe/id`
+`DELETE /recipe/<id>`
 
 Deletes the specified recipe.  The response for this endpoint only returns a status.
 
@@ -189,7 +189,7 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 | 50X | Internal Server Error | An error occurred with the API. |
 
 ## Add/update a step
-`PUT /recipe/id/step_number`
+`PUT /recipe/<id>/<step_number>`
 
 Adds or updates a step to the recipe identified by the provided ID.  Step number is required!  The response for this `PUT` request does not return any data.
 
@@ -217,7 +217,7 @@ Adds or updates a step to the recipe identified by the provided ID.  Step number
 ```
 
 ## Delete a step
-`DELETE /recipe/id/step_number`
+`DELETE /recipe/<id>/<step_number>`
 
 Modifies the step number indicated.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
 
