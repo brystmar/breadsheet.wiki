@@ -1,10 +1,10 @@
 # Table of Contents
 
+### [Response Format ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#response-format)
+
 ### [Data Structures ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#data-structures)
 * [Recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
 * [Step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
-
-### [Format ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#format)
 
 ### [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
 * [Get data for all recipes](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-all-recipes)
@@ -17,6 +17,17 @@
 ### [Error Types ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
 
 ***
+
+# Response Format
+All responses use JSON formatting and take the following form:
+```json
+{
+	"data": "Mixed type holding the content of the response",
+	"message": "Description of what happened"
+}
+```
+
+Note that all further response definitions will only include the value of the `data` field.
 
 # Data Structures
 ## Recipe
@@ -68,17 +79,6 @@ All attributes are required unless otherwise specified.
 	"note": "Do not over-mix!"
 }
 ```
-
-# Format
-All responses use JSON formatting and take the following form:
-```json
-{
-	"data": "Mixed type holding the content of the response",
-	"message": "Description of what happened"
-}
-```
-
-Note that all further response definitions will only include the value of the `data` field.
 
 # Usage
 ## Get data for all recipes
