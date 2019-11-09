@@ -1,5 +1,9 @@
 # Table of Contents
 
+### [Data Structures ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#data-structures)
+* [Recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
+* [Step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
+
 ### [Format ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#format)
 
 ### [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
@@ -10,13 +14,60 @@
 * [Add a new step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-step)
 * [Update an existing step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-step)
 
-### [Data Structures ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#data-structures)
-* [Recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
-* [Step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
-
 ### [Error Types ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
 
 ***
+
+# Data Structures
+## Recipe
+All attributes are required unless otherwise specified.
+
+| Attribute | Description |
+| --------- | ----------- |
+| id | **string** (hash key) <br /> Internal ID |
+| name | **string** <br /> Recipe name |
+| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
+| author | **string** (optional) <br /> Name of the recipe author |
+| source | **string** (optional) <br /> Where this recipe came from |
+| length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
+| date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
+| start_time | **string** (system field) <br /> UTC timestamp of the most recent start time for this recipe |
+| steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
+
+### Recipe Example
+```json
+{
+	"id": "123456.789",
+	"name": "First Example Recipe",
+	"difficulty": "Beginner",
+	"author": "Unnamed technical writer",
+	"source": "Grandmother's recipe cards",
+	"length": 0,
+	"date_added": "2019-10-17T21:02:00.000000+0000",
+	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"steps": []
+}
+```
+
+## Step
+All attributes are required unless otherwise specified.
+
+| Attribute | Description |
+| --------- | ----------- |
+| number | **integer** <br /> Step number (sequential) |
+| text | **string** <br /> Brief summary of the step |
+| then_wait | **integer** <br /> Once this step is complete, wait this long (in seconds) before starting the next step |
+| note | **string** (optional) <br /> Additional notes/directions for this step |
+
+### Step Example
+```json
+{
+	"number": 1,
+	"text": "Combine ingredients in a large bowl",
+	"then_wait": 0,
+	"note": "Do not over-mix!"
+}
+```
 
 # Format
 All responses use JSON formatting and take the following form:
@@ -33,7 +84,7 @@ Note that all further response definitions will only include the value of the `d
 ## Get data for all recipes
 `GET /recipes`
 
-Returns a list of all recipes (including their embedded steps) in the database.
+Returns a list of all recipes, including their embedded steps.
 
 ### Responses
 
@@ -86,7 +137,7 @@ Returns a list of all recipes (including their embedded steps) in the database.
 ## Add a new recipe
 `POST /recipes`
 
-Adds a new recipe to the database.  The response for this `POST` request does not return any data.
+Adds a new recipe to the database.  The response for this `POST` request only returns a status.
 
 Note:
 * Any values provided for `id`, `date_added`, `start_time`, or `length` are ignored
@@ -148,7 +199,7 @@ Returns a single recipe object, including any embedded steps.
 ## Update an existing recipe
 `PUT /recipe/<id>`
 
-Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this `PUT` request does not return any data.
+Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
@@ -191,7 +242,7 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 ## Add/update a step
 `PUT /recipe/<id>/<step_number>`
 
-Adds or updates a step to the recipe identified by the provided ID.  Step number is required!  The response for this `PUT` request does not return any data.
+Adds or updates a step to the recipe identified by the provided ID.  Step number is required!  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
@@ -224,7 +275,7 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | param | Description |
 | ----- | ----------- |
 | id | **string** (required) <br /> Internal ID of the desired recipe. |
-| steo_number | **integer** (required) <br /> Number of the step to delete. |
+| step_number | **integer** (required) <br /> Number of the step to delete. |
 
 ### Responses
 
@@ -234,58 +285,7 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | 404 | Not found | The provided recipe ID or step number doesn't exist. |
 | 50X | Internal Server Error | An error occurred with the API. |
 
-# Data Structures
-## Recipe
-All attributes are required unless otherwise specified.
-
-| Attribute | Description |
-| --------- | ----------- |
-| id | **string** (hash key) <br /> Internal ID |
-| name | **string** <br /> Recipe name |
-| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
-| author | **string** (optional) <br /> Name of the recipe author |
-| source | **string** (optional) <br /> Where this recipe came from |
-| length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
-| date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
-| start_time | **string** (system field) <br /> UTC timestamp of the most recent start time for this recipe |
-| steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
-
-### Recipe Example
-```json
-{
-	"id": "123456.789",
-	"name": "First Example Recipe",
-	"difficulty": "Beginner",
-	"author": "Unnamed technical writer",
-	"source": "Grandmother's recipe cards",
-	"length": 0,
-	"date_added": "2019-10-17T21:02:00.000000+0000",
-	"start_time": "2019-10-19T10:30:00.000000+0000",
-	"steps": []
-}
-```
-
-## Step
-All attributes are required unless otherwise specified.
-
-| Attribute | Description |
-| --------- | ----------- |
-| number | **integer** <br /> Step number (sequential) |
-| text | **string** <br /> Brief summary of the step |
-| then_wait | **integer** <br /> Once this step is complete, wait this long (in seconds) before starting the next step |
-| note | **string** (optional) <br /> Additional notes/directions for this step |
-
-### Step Example
-```json
-{
-	"number": 1,
-	"text": "Combine ingredients in a large bowl",
-	"then_wait": 0,
-	"note": "Do not over-mix!"
-}
-```
-
-## Error Types
+# Error Types
 
 | Type | Description |
 | ---- | ----------- |
