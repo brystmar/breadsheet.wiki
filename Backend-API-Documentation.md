@@ -42,8 +42,8 @@ All attributes are required unless otherwise specified.
 | source | **string** (optional) <br /> Where this recipe came from |
 | length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
 | date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
-| start_time | **string** (system field) <br /> UTC timestamp of the most recent start time for this recipe |
-| steps | **list** <br /> List of Step objects.  Note: this list can be empty. |
+| start_time | **string** (optional) <br /> UTC timestamp of the most recent start time for this recipe.  Defaults to `date_added` if not provided. |
+| steps | **list** (optional) <br /> List of Step objects.  Defaults to an empty list. |
 
 ### Recipe Example
 ```json
@@ -199,11 +199,23 @@ Returns a single recipe object, including any embedded steps.
 ## Update an existing recipe
 `PUT /recipe/<id>`
 
-Modifies data of the recipe identified by the provided ID.  Updates are made to all attributes provided.  The response for this `PUT` request only returns a status.
+Modifies data of the recipe identified by the provided ID.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
 | id | **string** (required) <br /> Internal ID of the desired recipe. |
+
+### Restrictions
+Updates are permitted for the following recipe attributes:
+
+| Attribute |
+| --------- |
+| name |
+| difficulty |
+| author |
+| source |
+| start_time |
+| steps |
 
 ### Responses
 
@@ -242,7 +254,7 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 ## Add/update a step
 `PUT /recipe/<id>/<step_number>`
 
-Adds or updates a step to the recipe identified by the provided ID.  Step number is required!  The response for this `PUT` request only returns a status.
+Adds or updates a step to the specified recipe.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
