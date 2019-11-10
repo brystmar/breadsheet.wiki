@@ -11,8 +11,10 @@
 * [Add a new recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-recipe)
 * [Get data for a single recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-recipe)
 * [Update an existing recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-recipe)
-* [Add a new step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-step)
-* [Update an existing step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-step)
+* [Delete a recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#delete-a-recipe)
+* [Add or update a step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-or-update-a-step)
+* [Get data for a single step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-step)
+* [Delete a step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#delete-a-step)
 
 ### [Error Types ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
 
@@ -251,15 +253,15 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 | 404 | Not found | The provided recipe ID doesn't exist. |
 | 50X | Internal Server Error | An error occurred with the API. |
 
-## Add/update a step
+## Add or update a step
 `PUT /recipe/<id>/<step_number>`
 
 Adds or updates a step to the specified recipe.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the desired recipe. |
-| step_number | **integer** (required) <br /> Numerical step number to add/update. |
+| id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| step_number | **integer** (required) <br /> The step number to add/update. |
 
 ### Responses
 
@@ -276,6 +278,37 @@ Adds or updates a step to the specified recipe.  The response for this `PUT` req
 	"number": 4,
 	"text": "Fold the dough",
 	"then_wait": 900
+}
+```
+
+## Get data for a single step
+`GET /recipe/<id>/<step_number>`
+
+Returns a step object.
+
+| param | Description |
+| ----- | ----------- |
+| id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| step_number | **integer** (required) <br /> The step number to return. |
+
+### Responses
+
+| Code | Title | Description |
+| ---- | ----- | ----------- |
+| 200 | OK | The request was successful. |
+| 404 | Not found | The provided recipe ID doesn't exist. |
+| 50X | Internal Server Error | An error occurred with the API. |
+
+### Example Request
+`GET /recipe/1560122081.000008/2`
+
+### Example Response
+```json
+{
+	"number": 2,
+	"text": "Feed the levain",
+	"then_wait": 25200,
+	"note": "6 to 8 hours.",
 }
 ```
 
