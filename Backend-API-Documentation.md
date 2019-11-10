@@ -184,13 +184,13 @@ Note:
 ```
 
 ## Get data for a single recipe
-`GET /recipe/<id>`
+`GET /recipe/<recipe_id>`
 
 Returns a single recipe object, including any embedded steps.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
 
 ### Responses
 
@@ -219,13 +219,13 @@ Returns a single recipe object, including any embedded steps.
 ```
 
 ## Update an existing recipe
-`PUT /recipe/<id>`
+`PUT /recipe/<recipe_id>`
 
 Modifies data of the recipe identified by the provided ID.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
 
 ### Restrictions
 Updates are permitted for the following recipe attributes:
@@ -257,13 +257,13 @@ Updates are permitted for the following recipe attributes:
 ```
 
 ## Delete a recipe
-`DELETE /recipe/<id>`
+`DELETE /recipe/<recipe_id>`
 
 Deletes the specified recipe.  The response for this endpoint only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the recipe to delete. |
+| recipe_id | **string** (required) <br /> Internal ID of the recipe to delete. |
 
 ### Responses
 
@@ -274,13 +274,13 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 | 50X | Internal Server Error | An error occurred with the API. |
 
 ## Add or update a step
-`PUT /recipe/<id>/<step_number>`
+`PUT /recipe/<recipe_id>/<step_number>`
 
 Adds or updates a step to the specified recipe.  The response for this `PUT` request only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| recipe_id | **string** (required) <br /> Internal ID of the relevant recipe. |
 | step_number | **integer** (required) <br /> The step number to add/update. |
 
 ### Responses
@@ -308,7 +308,7 @@ Returns a step object.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| recipe_id | **string** (required) <br /> Internal ID of the relevant recipe. |
 | step_number | **integer** (required) <br /> The step number to return. |
 
 ### Responses
@@ -333,13 +333,13 @@ Returns a step object.
 ```
 
 ## Delete a step
-`DELETE /recipe/<id>/<step_number>`
+`DELETE /recipe/<recipe_id>/<step_number>`
 
 Modifies the step number indicated.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
 
 | param | Description |
 | ----- | ----------- |
-| id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
 | step_number | **integer** (required) <br /> Number of the step to delete. |
 
 ## Paprika Formatting
@@ -383,8 +383,6 @@ Returns a collection of all replacements used for applying [Paprika](https://www
 | 200 | OK | The request was successful. |
 | 201 | Created | The resource was successfully created. |
 | 202 | Async Created | The resource was asynchronously created. |
-| 400 | Bad Request | Bad request. |
-| 401 | Unauthorized | Your API key is invalid. |
 | 404 | Not Found | The resource does not exist. |
 | 422 | Validation Error | A validation error occurred. |
 | 50X | Internal Server Error | An error occurred with the API. |
