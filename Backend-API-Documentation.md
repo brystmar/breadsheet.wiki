@@ -6,15 +6,25 @@
 * [Recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
 * [Step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#recipe)
 
-### [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
+## [Usage ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#usage)
+* [Get the API documentation](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-the-api-documentation)
+* [Get the README](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-the-readme)
+### [Recipes ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-all-recipes)
 * [Get data for all recipes](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-all-recipes)
 * [Add a new recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-a-new-recipe)
 * [Get data for a single recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-recipe)
 * [Update an existing recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#update-an-existing-recipe)
 * [Delete a recipe](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#delete-a-recipe)
+
+### [Recipe Steps ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-or-update-a-step)
 * [Add or update a step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#add-or-update-a-step)
 * [Get data for a single step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-step)
 * [Delete a step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#delete-a-step)
+
+### [Paprika Formatting ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
+* [Get all replacements](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
+* [Add or update a replacement](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
+* [Delete a replacement](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
 
 ### [Error Types ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#error-types)
 
@@ -39,7 +49,7 @@ All attributes are required unless otherwise specified.
 | --------- | ----------- |
 | id | **string** (hash key) <br /> Internal ID |
 | name | **string** <br /> Recipe name |
-| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced |
+| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced, Expert |
 | author | **string** (optional) <br /> Name of the recipe author |
 | source | **string** (optional) <br /> Where this recipe came from |
 | length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
@@ -83,6 +93,16 @@ All attributes are required unless otherwise specified.
 ```
 
 # Usage
+## Get the API documentation
+`GET /` or `GET /api`
+
+Returns the API documentation with basic HTML markup.
+
+## Get the README
+`GET /readme`
+
+Returns the README.md file for this project with basic HTML markup.
+
 ## Get data for all recipes
 `GET /recipes`
 
@@ -321,6 +341,11 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | ----- | ----------- |
 | id | **string** (required) <br /> Internal ID of the desired recipe. |
 | step_number | **integer** (required) <br /> Number of the step to delete. |
+
+## Paprika Formatting
+`GET /replacements`
+
+Returns a collection of all replacements used for applying [Paprika](https://www.paprikaapp.com/)-compliant formatting.
 
 ### Responses
 
