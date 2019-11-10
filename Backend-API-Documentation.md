@@ -112,13 +112,13 @@ Returns a list of all recipes, including their embedded steps.
 					"number": 1,
 					"text": "Revive stored levain",
 					"then_wait": 72000,
-					"note": "12 to 24 hours, if necessary.",
+					"note": "12 to 24 hours, if necessary."
 				},
 				{
 					"number": 2,
 					"text": "Feed the levain",
 					"then_wait": 25200,
-					"note": "6 to 8 hours.",
+					"note": "6 to 8 hours."
 				}
 			]
 	},
@@ -308,7 +308,7 @@ Returns a step object.
 	"number": 2,
 	"text": "Feed the levain",
 	"then_wait": 25200,
-	"note": "6 to 8 hours.",
+	"note": "6 to 8 hours."
 }
 ```
 
