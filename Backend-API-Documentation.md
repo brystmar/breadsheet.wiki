@@ -21,7 +21,7 @@
 * [Get data for a single step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-data-for-a-single-step)
 * [Delete a step](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#delete-a-step)
 
-### [Paprika Formatting ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
+### [Paprika Formatting ](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#paprika-formatting)
 * [Get all replacements](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
 * [Add or update a replacement](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
 * [Delete a replacement](https://github.com/brystmar/breadsheet/wiki/Backend-API-Documentation#get-all-replacements)
@@ -343,6 +343,7 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | step_number | **integer** (required) <br /> Number of the step to delete. |
 
 ## Paprika Formatting
+## Get all replacements
 `GET /replacements`
 
 Returns a collection of all replacements used for applying [Paprika](https://www.paprikaapp.com/)-compliant formatting.
