@@ -343,10 +343,19 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 | step_number | **integer** (required) <br /> Number of the step to delete. |
 
 ## Paprika Formatting
-## Get all replacements
-`GET /replacements`
+## Get replacements
+`GET /replacements/<scope>`
 
-Returns a collection of all replacements used for applying [Paprika](https://www.paprikaapp.com/)-compliant formatting.
+Returns a collection of replacements used for applying [Paprika](https://www.paprikaapp.com/)-compliant formatting.
+
+| param | Description |
+| ----- | ----------- |
+| scope | **string** (required) <br /> Defines the scope of replacements to return. |
+
+Scope options:
+* all -- Returns everything, regardless of scope.
+* directions -- Returns only the replacements for use with directions.
+* ingredients -- Returns only the replacements for use with ingredients.
 
 ### Responses
 
