@@ -77,7 +77,7 @@ All attributes are required unless otherwise specified.
 
 | Attribute | Description |
 | --------- | ----------- |
-| number | **integer** <br /> Step number (sequential) |
+| number | **integer** <br /> Step number, used as the unique identifier for each step within a recipe.  These are user-provided and should be sequential. |
 | text | **string** <br /> Brief summary of the step |
 | then_wait | **integer** <br /> Once this step is complete, wait this long (in seconds) before starting the next step |
 | note | **string** (optional) <br /> Additional notes/directions for this step |
