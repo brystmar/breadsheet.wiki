@@ -353,9 +353,9 @@ Returns a collection of replacements used for applying [Paprika](https://www.pap
 | scope | **string** (required) <br /> Defines the scope of replacements to return. |
 
 Scope options:
-* all -- Returns everything, regardless of scope.
-* directions -- Returns only the replacements for use with directions.
-* ingredients -- Returns only the replacements for use with ingredients.
+* `all` -- Returns everything, regardless of scope.
+* `directions` -- Returns only the replacements for use with directions.
+* `ingredients` -- Returns only the replacements for use with ingredients.
 
 ### Responses
 
