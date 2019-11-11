@@ -47,7 +47,7 @@ All attributes are required unless otherwise specified.
 
 | Attribute | Description |
 | --------- | ----------- |
-| id | **string** (hash key) <br /> Internal ID |
+| id | **string** (hash key) <br /> Unique identifier for this recipe |
 | name | **string** <br /> Recipe name |
 | difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced, Expert |
 | author | **string** (optional) <br /> Name of the recipe author |
@@ -190,7 +190,7 @@ Returns a single recipe object, including any embedded steps.
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 
 ### Responses
 
@@ -225,7 +225,7 @@ Modifies data of the recipe identified by the provided ID.  The response for thi
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 
 ### Restrictions
 Updates are permitted for the following recipe attributes:
@@ -263,7 +263,7 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the recipe to delete. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 
 ### Responses
 
@@ -280,7 +280,7 @@ Adds or updates a step to the specified recipe.  The response for this `PUT` req
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 | step_number | **integer** (required) <br /> The step number to add/update. |
 
 ### Responses
@@ -308,7 +308,7 @@ Returns a step object.
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the relevant recipe. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 | step_number | **integer** (required) <br /> The step number to return. |
 
 ### Responses
@@ -339,7 +339,7 @@ Modifies the step number indicated.  Updates are made to all attributes provided
 
 | param | Description |
 | ----- | ----------- |
-| recipe_id | **string** (required) <br /> Internal ID of the desired recipe. |
+| recipe_id | **string** (required) <br /> Unique identifier for this recipe. |
 | step_number | **integer** (required) <br /> Number of the step to delete. |
 
 ## Paprika Formatting
