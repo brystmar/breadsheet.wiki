@@ -106,14 +106,13 @@ Returns the README.md file for this project with basic HTML markup.
 ## Get data for all recipes
 `GET /recipes`
 
-Returns a list of all recipes, including their embedded steps.
+Returns a list of all recipes, including their embedded steps.  If no recipes exist, the endpoint returns an empty list.
 
 ### Responses
 
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 50X | Internal Server Error | An error occurred with the API. |
 
 ### Example Response
 ```json
@@ -159,10 +158,10 @@ Returns a list of all recipes, including their embedded steps.
 ## Add a new recipe
 `POST /recipes`
 
-Adds a new recipe to the database.  The response for this `POST` request only returns a status.
+Adds a new recipe to the database.  Returns the newly-created recipe.
 
 Note:
-* Any values provided for `id`, `date_added`, `start_time`, or `length` are ignored
+* Any values provided for `id`, `date_added`, or `length` are ignored
 * It's recommended to create a step-free recipe first, then add steps later
 
 ### Responses
@@ -170,9 +169,7 @@ Note:
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 201 | Created | The resource was successfully created. |
-| 202 | Async created | The resource was asynchronously created. |
-| 422 | Validation error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 422 | Validation Error | A validation error occurred. |
 
 ### Example Request
 ```json
@@ -180,6 +177,20 @@ Note:
 	"name": "Paratha",
 	"difficulty": "Beginner",
 	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html"
+}
+```
+
+### Example Response
+```json
+{
+	"id": "1573953898.030828",
+        "name": "Paratha",
+	"difficulty": "Beginner",
+	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html",
+        "length": 0,
+        "date_added": "2019-11-16 17:24:58.030849",
+        "start_time": "2019-11-16 17:24:58.030849",
+        "steps": []
 }
 ```
 
@@ -197,8 +208,7 @@ Returns a single recipe object, including any embedded steps.
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID does not exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified recipe was not found. |
 
 ### Example Request
 `GET /recipes/123456.789`
@@ -221,7 +231,7 @@ Returns a single recipe object, including any embedded steps.
 ## Update an existing recipe
 `PUT /recipes/<recipe_id>`
 
-Modifies data of the recipe identified by the provided ID.  The response for this `PUT` request only returns a status.
+Modifies data of the specified recipe.  Returns the recipe updated.
 
 | param | Description |
 | ----- | ----------- |
@@ -244,8 +254,8 @@ Updates are permitted for the following recipe attributes:
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID doesn't exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified recipe was not found. |
+| 422 | Validation Error | Validation failure on one (or more) fields. |
 
 ### Example Request
 ```json
@@ -259,7 +269,7 @@ Updates are permitted for the following recipe attributes:
 ## Delete a recipe
 `DELETE /recipes/<recipe_id>`
 
-Deletes the specified recipe.  The response for this endpoint only returns a status.
+Deletes the specified recipe.  No value for `data` is returned by this endpoint.
 
 | param | Description |
 | ----- | ----------- |
@@ -270,8 +280,7 @@ Deletes the specified recipe.  The response for this endpoint only returns a sta
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID doesn't exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified recipe was not found. |
 
 ## Add or update a step
 `PUT /recipes/<recipe_id>/<step_number>`
@@ -288,8 +297,8 @@ Adds or updates a step to the specified recipe.  The response for this `PUT` req
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 201 | Created | The resource was successfully created. |
-| 202 | Async created | The resource was asynchronously created. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified recipe was not found. |
+| 422 | Validation Error | Validation failure on one (or more) fields. |
 
 ### Example Request
 ```json
@@ -316,8 +325,7 @@ Returns a step object.
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID doesn't exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified recipe or step was not found. |
 
 ### Example Request
 `GET /recipes/1560122081.000008/2`
@@ -335,7 +343,7 @@ Returns a step object.
 ## Delete a step
 `DELETE /recipes/<recipe_id>/<step_number>`
 
-Modifies the step number indicated.  Updates are made to all attributes provided.  The response for this endpoint only returns a status.
+Deletes the step number indicated.  Returns a list of the remaining steps for that recipe.
 
 | param | Description |
 | ----- | ----------- |
@@ -353,17 +361,16 @@ Returns a collection of replacements used for applying [Paprika](https://www.pap
 | scope | **string** (required) <br /> Defines the scope of replacements to return. |
 
 Scope options:
-* `all` -- Returns everything, regardless of scope.
-* `directions` -- Returns only the replacements for use with directions.
-* `ingredients` -- Returns only the replacements for use with ingredients.
+* `all` -- Returns all records.
+* `directions` -- Returns only the replacements for use on directions.
+* `ingredients` -- Returns only the replacements for use on ingredients.
 
 ### Responses
 
 | Code | Title | Description |
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
-| 404 | Not found | The provided recipe ID or step number doesn't exist. |
-| 50X | Internal Server Error | An error occurred with the API. |
+| 404 | Not Found | The specified scope is invalid. |
 
 # Error Types
 
@@ -391,7 +398,5 @@ Scope options:
 | ---- | ----- | ----------- |
 | 200 | OK | The request was successful. |
 | 201 | Created | The resource was successfully created. |
-| 202 | Async Created | The resource was asynchronously created. |
 | 404 | Not Found | The resource does not exist. |
 | 422 | Validation Error | A validation error occurred. |
-| 50X | Internal Server Error | An error occurred with the API. |
