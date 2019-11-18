@@ -34,8 +34,9 @@
 All responses use JSON formatting and take the following form:
 ```json
 {
-	"data": "Mixed type holding the content of the response",
-	"message": "Description of what happened"
+	"message": "Description of what happened",
+	"data": "Mixed type holding the content of the response"
+
 }
 ```
 
@@ -383,10 +384,8 @@ Scope options:
 ### Example Error Response
 ```json
 {
-	"error": {
-		"type": "params_invalid",
-		"message": "Name is required"
-	}
+	"message": "Validation Error",
+	"data": "Step number must be an integer."
 }
 ```
 
@@ -400,3 +399,4 @@ Scope options:
 | 201 | Created | The resource was successfully created. |
 | 404 | Not Found | The resource does not exist. |
 | 422 | Validation Error | A validation error occurred. |
+| 500 | Internal Error | An error occurred within the API. |
