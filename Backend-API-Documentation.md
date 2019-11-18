@@ -47,14 +47,14 @@ All attributes are required unless otherwise specified.
 
 | Attribute | Description |
 | --------- | ----------- |
-| id | **string** (hash key) <br /> Unique identifier for this recipe |
-| name | **string** <br /> Recipe name |
-| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced, Expert |
-| author | **string** (optional) <br /> Name of the recipe author |
-| source | **string** (optional) <br /> Where this recipe came from |
+| id | **string** (hash key) <br /> Unique identifier for this recipe. |
+| name | **string** <br /> Name of this recipe. |
+| difficulty | **string** <br /> Indicates how challenging this recipe is: Beginner, Intermediate, Advanced, Expert. |
+| author | **string** (optional) <br /> Name of the recipe author. |
+| source | **string** (optional) <br /> Where this recipe came from. |
 | length | **integer** (system field) <br /> Total number of seconds to complete the recipe from start to finish.  Automatically updated by the app when steps are added, modified, or removed. |
-| date_added | **string** (system field) <br /> UTC timestamp when this recipe was added to the database |
-| start_time | **string** (optional) <br /> UTC timestamp of the most recent start time for this recipe.  Defaults to `date_added` if not provided. |
+| date_added | **string** (system field) <br /> The timezone-less UTC timestamp (ISO 8601) when this recipe was added to the database. |
+| start_time | **string** (optional) <br /> The timezone-less UTC timestamp (ISO 8601) of the most recent start time for this recipe.  Defaults to `date_added` if not provided. |
 | steps | **list** (optional) <br /> List of Step objects.  Defaults to an empty list. |
 
 ### Recipe Example
@@ -66,8 +66,8 @@ All attributes are required unless otherwise specified.
 	"author": "Unnamed technical writer",
 	"source": "Grandmother's recipe cards",
 	"length": 0,
-	"date_added": "2019-10-17T21:02:00.000000+0000",
-	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"date_added": "2019-10-17 21:02:00.000000Z",
+	"start_time": "2019-10-19 10:30:00.000000Z",
 	"steps": []
 }
 ```
@@ -124,8 +124,8 @@ Returns a list of all recipes, including their embedded steps.  If no recipes ex
 		"author": "Ken Forkish",
 		"source": "Flour Water Salt Yeast",
 		"length": 97200,
-		"date_added": "2019-02-15T17:00:00.000000+0000",
-		"start_time": "2019-06-11T10:55:08.000000+0000",
+		"date_added": "2019-02-15 17:00:00.000000Z",
+		"start_time": "2019-06-11 10:55:08.000000Z",
 		"steps": [
 				{
 					"number": 1,
@@ -148,8 +148,8 @@ Returns a list of all recipes, including their embedded steps.  If no recipes ex
 		"author": "Unnamed technical writer",
 		"source": "Mom",
 		"length": 0,
-		"date_added": "2019-10-17T21:02:00.000000+0000",
-		"start_time": "2019-10-19T10:30:00.000000+0000",
+		"date_added": "2019-10-17 21:02:00.000000Z",
+		"start_time": "2019-10-19 10:30:00.000000Z",
 		"steps": []
 	}
 ]
@@ -188,8 +188,8 @@ Note:
 	"difficulty": "Beginner",
 	"source": "https://www.seriouseats.com/recipes/2018/07/paratha-flaky-south-asian-flatbread.html",
         "length": 0,
-        "date_added": "2019-11-16 17:24:58.030849",
-        "start_time": "2019-11-16 17:24:58.030849",
+        "date_added": "2019-11-16 17:24:58.030849Z",
+        "start_time": "2019-11-16 17:24:58.030849Z",
         "steps": []
 }
 ```
@@ -222,8 +222,8 @@ Returns a single recipe object, including any embedded steps.
 	"author": "Unnamed technical writer",
 	"source": "Grandmother's recipe cards",
 	"length": 0,
-	"date_added": "2019-10-17T21:02:00.000000+0000",
-	"start_time": "2019-10-19T10:30:00.000000+0000",
+	"date_added": "2019-10-17 21:02:00.000000Z",
+	"start_time": "2019-10-19 10:30:00.000000Z",
 	"steps": []
 }
 ```
